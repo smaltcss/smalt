@@ -17,7 +17,10 @@ const js = minJs(read("src/smalt.js", "utf8"));
 write("dist/smalt.min.css", css);
 write("dist/smalt.min.js", js);
 
-let html = read("src/demo.html", "utf8").replaceAll("{{version}}", JSON.parse(read("package.json", "utf8")).version);
+const { version } = JSON.parse(read("package.json", "utf8"));
+write("README.md", read("README.md", "utf8").replace(/smalt@\d+\.\d+\.\d+/g, `smalt@${version}`));
+
+let html = read("src/demo.html", "utf8").replaceAll("{{version}}", version);
 for (const [name, code] of [["css", css], ["js", js]]) {
   const sizes = { raw: Buffer.byteLength(code), gzip: gzipSync(code, { level: 9 }).length, brotli: brotliCompressSync(code).length };
   console.log(name, Object.entries(sizes).map(([k, v]) => `${k} ${kb(v)} KB`).join(", "));

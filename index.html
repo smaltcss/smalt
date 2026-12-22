@@ -34,6 +34,8 @@
       <a href="#example">Example</a>
       <a href="#actions">Actions</a>
       <a href="#forms">Forms</a>
+      <a href="#modals">Modals</a>
+      <a href="#gallery">Gallery</a>
       <a href="#content">Content</a>
       <a href="#feedback">Feedback</a>
     </nav>
@@ -45,7 +47,7 @@
 <main id="main" class="container" tabindex="-1" style="outline: 0">
   <div class="intro stack" style="--gap: var(--s5)">
     <h1>A small UI kit that lets the browser do the work</h1>
-    <p class="lead">4.2 KB of CSS and 1.9 KB of JavaScript, gzipped. Everything on this page is built with it. Pick an accent and the whole page follows, greys included.</p>
+    <p class="lead">4.5 KB of CSS and 2.6 KB of JavaScript, gzipped. Everything on this page is built with it. Pick an accent and the whole page follows, greys included.</p>
     <fieldset>
       <legend class="sr-only">Accent color</legend>
       <div class="cluster swatches">
@@ -62,8 +64,8 @@
   <section id="use" class="stack">
     <h2>Try it in your page</h2>
     <p>Paste this into the <code>&lt;head&gt;</code> of any page.</p>
-    <pre tabindex="0" role="region" aria-label="Code to paste"><code id="snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/smalt@0.0.1/dist/smalt.min.css"&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/smalt@0.0.1/dist/smalt.min.js" defer&gt;&lt;/script&gt;</code></pre>
+    <pre tabindex="0" role="region" aria-label="Code to paste"><code id="snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/smalt@0.0.2/dist/smalt.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/smalt@0.0.2/dist/smalt.min.js" defer&gt;&lt;/script&gt;</code></pre>
     <div class="cluster">
       <button class="btn primary" type="button" id="copy">Copy code</button>
       <a href="https://github.com/smaltcss/smalt#readme">Read the docs on GitHub</a>
@@ -146,7 +148,6 @@
         <hr>
         <button role="menuitem" type="button" class="danger" id="delete-item">Delete</button>
       </div>
-      <button class="btn" type="button" commandfor="confirm" command="show-modal">Open dialog</button>
       <span class="has-tip">
         <button class="btn" type="button" aria-describedby="tip-1">Tooltip</button>
         <span class="tip" role="tooltip" id="tip-1">Shown on hover and keyboard focus</span>
@@ -154,14 +155,6 @@
       <button class="btn" type="button" id="toast-ok">Show toast</button>
       <button class="btn" type="button" id="toast-bad">Show error toast</button>
     </div>
-    <dialog class="dialog" id="confirm" closedby="any" aria-labelledby="confirm-title">
-      <h2 id="confirm-title">Delete this file?</h2>
-      <p class="muted" style="margin-top: var(--s3)">“Spring schedule” will be removed for everyone it is shared with.</p>
-      <div class="dialog-actions">
-        <button class="btn" type="button" commandfor="confirm" command="close" autofocus>Keep it</button>
-        <button class="btn danger" type="button" commandfor="confirm" command="close">Delete file</button>
-      </div>
-    </dialog>
   </section>
 
   <section id="forms" class="stack" style="--gap: var(--s5)">
@@ -191,6 +184,131 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="modals" class="stack" style="--gap: var(--s5)">
+    <h2>Modals</h2>
+    <p>A modal is the browser's own <code>&lt;dialog&gt;</code>. Give it an <code>id</code>, point a button at it with <code>commandfor</code>, and it opens. No script of yours is needed. Escape closes it, and focus goes back to the button.</p>
+      <div class="split" style="--aside: minmax(0, 1.7fr)">
+        <div class="stack">
+        <h3>Message</h3>
+        <p class="muted">Something to read. Click outside to close it.</p>
+        <button class="btn" type="button" style="align-self: start" commandfor="hours" command="show-modal">Opening hours</button>
+        </div>
+        <pre tabindex="0" role="region" aria-label="Code for a message modal"><code>&lt;button class="btn" type="button"
+  commandfor="hours" command="show-modal"&gt;
+  Opening hours
+&lt;/button&gt;
+
+&lt;dialog class="dialog" id="hours" closedby="any"
+  aria-labelledby="hours-title"&gt;
+  &lt;h2 id="hours-title"&gt;Opening hours&lt;/h2&gt;
+  &lt;p&gt;Tuesday to Saturday, 10:00 to 18:00.&lt;/p&gt;
+  &lt;div class="dialog-actions"&gt;
+    &lt;button class="btn primary" type="button"
+      commandfor="hours" command="close"&gt;Close&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+      </div>
+      <div class="split" style="--aside: minmax(0, 1.7fr)">
+        <div class="stack">
+        <h3>Confirmation</h3>
+        <p class="muted">For actions that are hard to undo. The safe choice has focus; the red button runs your own code.</p>
+        <button class="btn" type="button" style="align-self: start" commandfor="confirm" command="show-modal">Delete file…</button>
+        </div>
+        <pre tabindex="0" role="region" aria-label="Code for a confirmation modal"><code>&lt;button class="btn" type="button"
+  commandfor="confirm" command="show-modal"&gt;
+  Delete file…
+&lt;/button&gt;
+
+&lt;dialog class="dialog" id="confirm" closedby="any"
+  aria-labelledby="confirm-title"&gt;
+  &lt;h2 id="confirm-title"&gt;Delete this file?&lt;/h2&gt;
+  &lt;p&gt;It will be removed for everyone.&lt;/p&gt;
+  &lt;div class="dialog-actions"&gt;
+    &lt;button class="btn" type="button" autofocus
+      commandfor="confirm" command="close"&gt;Keep it&lt;/button&gt;
+    &lt;button class="btn danger" type="button"
+      id="delete-file"&gt;Delete file&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+      </div>
+      <div class="split" style="--aside: minmax(0, 1.7fr)">
+        <div class="stack">
+        <h3>Short form</h3>
+        <p class="muted">Saving checks the fields first. A click outside does not close it, so nothing typed is lost.</p>
+        <button class="btn" type="button" style="align-self: start" commandfor="rename" command="show-modal">Rename album</button>
+        </div>
+        <pre tabindex="0" role="region" aria-label="Code for a form in a modal"><code>&lt;button class="btn" type="button"
+  commandfor="rename" command="show-modal"&gt;
+  Rename album
+&lt;/button&gt;
+
+&lt;dialog class="dialog" id="rename"
+  aria-labelledby="rename-title"&gt;
+  &lt;form method="dialog"&gt;
+    &lt;h2 id="rename-title"&gt;Rename album&lt;/h2&gt;
+    &lt;div class="field"&gt;
+      &lt;label for="album"&gt;Album name&lt;/label&gt;
+      &lt;input class="input" id="album" required&gt;
+      &lt;p class="error"&gt;Enter a name.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="dialog-actions"&gt;
+      &lt;button class="btn" type="button"
+        commandfor="rename" command="close"&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn primary"&gt;Save&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+      </div>
+    <dialog class="dialog" id="hours" closedby="any" aria-labelledby="hours-title">
+      <h2 id="hours-title">Opening hours</h2>
+      <p class="muted" style="margin-top: var(--s3)">Tuesday to Saturday, 10:00 to 18:00.</p>
+      <div class="dialog-actions"><button class="btn primary" type="button" commandfor="hours" command="close">Close</button></div>
+    </dialog>
+    <dialog class="dialog" id="confirm" closedby="any" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Delete this file?</h2>
+      <p class="muted" style="margin-top: var(--s3)">“Spring schedule” will be removed for everyone it is shared with.</p>
+      <div class="dialog-actions">
+        <button class="btn" type="button" commandfor="confirm" command="close" autofocus>Keep it</button>
+        <button class="btn danger" type="button" id="delete-file">Delete file</button>
+      </div>
+    </dialog>
+    <dialog class="dialog" id="rename" aria-labelledby="rename-title">
+      <form method="dialog" class="stack">
+        <h2 id="rename-title">Rename album</h2>
+        <div class="field">
+          <label for="album">Album name</label>
+          <input class="input" id="album" autocomplete="off" required aria-describedby="album-error">
+          <p class="error" id="album-error">Enter a name.</p>
+        </div>
+        <div class="dialog-actions" style="margin-top: 0">
+          <button class="btn" type="button" commandfor="rename" command="close">Cancel</button>
+          <button class="btn primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <section id="gallery" class="stack" style="--gap: var(--s5)">
+    <h2>Photo gallery</h2>
+    <p>Photos keep their shape and line up in even rows. Select one to see it large, then swipe or use the arrow keys. Without JavaScript, each link opens the full picture.</p>
+    <div class="gallery" role="group" aria-label="Hills album">
+      <a href="demo/morning.svg" data-caption="First light"><img src="demo/morning.svg" width="1200" height="800" alt="Drawing of a pale sun rising over layered hills" loading="lazy"></a>
+      <a href="demo/pines.svg" data-caption="The way up"><img src="demo/pines.svg" width="800" height="1200" alt="Drawing of green hills stacked under a tall, clear sky" loading="lazy"></a>
+      <a href="demo/noon.svg" data-caption="Noon"><img src="demo/noon.svg" width="1200" height="900" alt="Drawing of bright green hills under a blue sky" loading="lazy"></a>
+      <a href="demo/lake.svg" data-caption="By the lake"><img src="demo/lake.svg" width="1600" height="900" alt="Drawing of blue ridges fading into the distance" loading="lazy"></a>
+      <a href="demo/dunes.svg" data-caption="Warm afternoon"><img src="demo/dunes.svg" width="900" height="900" alt="Drawing of orange dunes in the afternoon" loading="lazy"></a>
+      <a href="demo/dusk.svg" data-caption="Dusk"><img src="demo/dusk.svg" width="1200" height="800" alt="Drawing of purple hills at sunset" loading="lazy"></a>
+      <a href="demo/night.svg" data-caption="Moon over the ridge"><img src="demo/night.svg" width="900" height="1200" alt="Drawing of dark blue hills under a moon" loading="lazy"></a>
+      <a href="demo/ridge.svg" data-caption="Fog on the ridge"><img src="demo/ridge.svg" width="2000" height="900" alt="Drawing of a wide grey ridge in fog" loading="lazy"></a>
+    </div>
+    <pre tabindex="0" role="region" aria-label="Code for a photo gallery"><code>&lt;div class="gallery" role="group" aria-label="Summer album"&gt;
+  &lt;a href="lake-large.jpg" data-caption="By the lake"&gt;
+    &lt;img src="lake-small.jpg" width="1600" height="900" alt="Blue ridges behind a lake" loading="lazy"&gt;
+  &lt;/a&gt;
+  &lt;!-- one link per photo --&gt;
+&lt;/div&gt;</code></pre>
   </section>
 
   <section id="content" class="stack" style="--gap: var(--s5)">
@@ -250,7 +368,7 @@
 <footer class="site-footer">
   <div class="container cluster">
     <span>Smalt, MIT licensed</span>
-    <span class="push">CSS 15.1 KB raw, 3.7 KB Brotli. JS 4.7 KB raw, 1.7 KB Brotli.</span>
+    <span class="push">CSS 16.4 KB raw, 4.0 KB Brotli. JS 6.8 KB raw, 2.3 KB Brotli.</span>
   </div>
 </footer>
 
@@ -274,6 +392,12 @@
   };
   document.getElementById("toast-ok").onclick = () => Smalt.toast("Changes saved", { type: "success" });
   document.getElementById("toast-bad").onclick = () => Smalt.toast("Could not save. Check your connection.", { type: "danger" });
+  document.getElementById("delete-file").onclick = () => {
+    document.getElementById("confirm").close();
+    Smalt.toast("File deleted. This is a demo, so nothing was removed.", { type: "success" });
+  };
+  document.querySelector("#rename form").onsubmit = () =>
+    Smalt.toast("Album renamed to " + document.getElementById("album").value, { type: "success" });
   document.getElementById("delete-item").onclick = () => document.getElementById("confirm").showModal();
 </script>
 </body>

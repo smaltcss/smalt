@@ -13,18 +13,25 @@ Built for my own projects and shared as is. Use it freely; support is not guaran
 To try it, paste this into the `<head>` of any page:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/smalt@0.0.1/dist/smalt.min.css">
-<script src="https://cdn.jsdelivr.net/npm/smalt@0.0.1/dist/smalt.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/smalt@0.0.2/dist/smalt.min.css">
+<script src="https://cdn.jsdelivr.net/npm/smalt@0.0.2/dist/smalt.min.js" defer></script>
 ```
 
-For a real project, run `npm install smalt`, or copy the two files from `dist/` and serve them yourself:
+For a real project, copy the two files from `dist/` and serve them yourself:
 
 ```html
 <link rel="stylesheet" href="smalt.min.css">
 <script src="smalt.min.js" defer></script>
 ```
 
-The CSS works alone. The script adds tabs, toasts, the theme button, arrow keys in menus, cleaner form errors, and fallbacks for older browsers.
+Or run `npm install smalt` and import both through your bundler:
+
+```js
+import "smalt/css";
+import "smalt";
+```
+
+The CSS works alone. The script adds tabs, toasts, the photo viewer, the theme button, arrow keys in menus, cleaner form errors, and fallbacks for older browsers.
 
 To load only some parts, use the files in `dist/css/`. Always load `tokens.css` first, then `base.css`.
 
@@ -50,20 +57,87 @@ Light and dark follow the system. Force one with `<html data-theme="dark">`, or 
 
 | Part | Markup |
 |---|---|
-| Layout | `.page` `.container` `.stack` `.cluster` `.grid` `.split`, `.site-header` `.site-footer` |
+| Layout | `.page` `.container` `.stack` `.cluster` `.grid` `.split`; see [Layout](#layout) |
+| Header, footer | `.site-header` with a `.brand` link, `.site-footer`, and a `.skip` link to the main content |
 | Navigation | `<nav class="nav menu" popover>` with a `.nav-toggle` button; always visible from 50rem up |
-| Button | `.btn`, plus `.primary` `.danger` `.quiet` `.sm` `.lg`; `aria-busy="true"` shows a spinner |
+| Button | `.btn`, plus `.primary` `.danger` `.quiet` `.sm` `.lg`, and `.caret` for a small arrow; `aria-busy="true"` shows a spinner |
 | Form | `.field` around a label, `.input`, `.hint` and `.error`; `.check` for checkbox, radio and `role="switch"` |
-| Card | `.card` > `.card-body`; wrap in `.card-row` to go side by side when there is room |
+| Card | `.card` > `.card-body`. With a picture, `.card` > `.card-row` > `.card-media` and `.card-body`; they go side by side when there is room |
+| Table | Plain `<table>`; wrap it in `.scroll-x` so wide ones scroll on phones |
 | Badge, alert | `.badge` `.alert`, plus `.info` `.success` `.warning` `.danger` |
 | Tabs | `role="tablist"`, `role="tab"` with `aria-controls`, `role="tabpanel"` |
 | Accordion | `.accordion` around `<details name="…">` |
-| Dialog | `<dialog class="dialog" closedby="any">`, opened by `<button commandfor="id" command="show-modal">` |
-| Dropdown | `<div class="menu" popover role="menu">`, opened by `<button popovertarget="id">` |
-| Tooltip | `.has-tip` around the control and `<span class="tip" role="tooltip">` |
+| Dialog | `<dialog class="dialog" closedby="any">`, opened by `<button commandfor="id" command="show-modal">`; see [Modals](#modals) |
+| Photo gallery | `.gallery` around one `<a href="large"><img></a>` per photo; see [Photo gallery](#photo-gallery) |
+| Dropdown | `<div class="menu" popover role="menu">`, with `role="menuitem"` buttons, opened by `<button popovertarget="id">` |
+| Tooltip | `.has-tip` around the control and `<span class="tip" role="tooltip" id="…">`; point the control's `aria-describedby` at it |
 | Toast | `Smalt.toast("Saved", { type: "success" })`; errors stay until dismissed |
 
-After adding tabs to the page with JavaScript, call `Smalt.init(element)`.
+## Layout
+
+| Class | What it does | Setting |
+|---|---|---|
+| `.page` | Header, content and footer; the footer stays at the bottom | |
+| `.container` | Centers the content and limits its width | |
+| `.stack` | Things on top of each other | `--gap` |
+| `.cluster` | Things in a row that wraps | `--gap` |
+| `.grid` | Equal columns, as many as fit | `--gap`, `--min` (narrowest column, 16rem) |
+| `.split` | Content with a side column, stacked on narrow screens | `--gap`, `--aside` (side column width, 20rem) |
+
+Change a setting where you need it: `<div class="grid" style="--min: 12rem">`.
+
+Small helpers: `.lead` and `.muted` for text, `.end` to align text to the end, `.push` to move an item to the far side of a row, `.sr-only` for text only screen readers get.
+
+## JavaScript
+
+Most things need none. These are there when you do:
+
+| Call | What it does |
+|---|---|
+| `Smalt.toast(message, { type, duration })` | Shows a toast. `type` is `info`, `success`, `warning` or `danger`; `duration` is in ms, and 0 keeps it open. Returns a function that removes it |
+| `Smalt.setTheme("dark")` | Switches to `dark` or `light` and remembers it |
+| `Smalt.init(element)` | Run it after adding tabs to the page. Nothing else needs it |
+
+## Modals
+
+A modal is a normal `<dialog>`. A button opens it by `id`, with no script of yours:
+
+```html
+<button class="btn" type="button" commandfor="hours" command="show-modal">Opening hours</button>
+
+<dialog class="dialog" id="hours" closedby="any" aria-labelledby="hours-title">
+  <h2 id="hours-title">Opening hours</h2>
+  <p>Tuesday to Saturday, 10:00 to 18:00.</p>
+  <div class="dialog-actions">
+    <button class="btn primary" type="button" commandfor="hours" command="close">Close</button>
+  </div>
+</dialog>
+```
+
+- Escape closes it, and focus returns to the button that opened it.
+- `closedby="any"` also closes it on a click outside. Leave it out for forms, so nothing typed is lost.
+- Put `autofocus` on the safe choice when the action is hard to undo.
+- For a form, use `<form method="dialog">`. Submitting checks the fields, then closes the dialog.
+- From JavaScript, use the browser's own `dialog.showModal()` and `dialog.close()`.
+
+[See a message, a confirmation and a form](https://smaltcss.com/#modals).
+
+## Photo gallery
+
+```html
+<div class="gallery" role="group" aria-label="Summer album">
+  <a href="lake-large.jpg" data-caption="By the lake">
+    <img src="lake-small.jpg" width="1600" height="900" alt="Blue ridges behind a lake" loading="lazy">
+  </a>
+  <!-- one link per photo -->
+</div>
+```
+
+- Always set `width` and `height`. They keep each photo's shape and stop the page from jumping while photos load.
+- The link opens the large photo in a viewer: swipe, use the arrow keys, or the buttons. Without JavaScript it is a normal link.
+- `data-caption` is optional. `alt` describes the photo for people who cannot see it.
+- Set `--row` on the gallery to change the photo height, for example `style="--row: 16rem"`.
+- If you load the CSS in parts, the viewer needs `overlay.css` and `button.css` as well as `gallery.css`.
 
 ## Design rules
 
@@ -82,4 +156,4 @@ Made for current Chrome, Edge, Safari and Firefox. It relies on `light-dark()`, 
 node build.mjs
 ```
 
-Edit files in `src/`. `dist/` and `index.html` are generated.
+Edit files in `src/`. `dist/` and `index.html` are generated, and the version in the snippets comes from `package.json`.

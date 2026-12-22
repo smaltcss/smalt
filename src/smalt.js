@@ -52,8 +52,56 @@
     return remove;
   };
 
+  // Photo viewer. Without this script, the links simply open the full pictures.
+  const openViewer = (link) => {
+    const gallery = link.closest(".gallery"), links = $$("a[href]", gallery);
+    const dialog = d.createElement("dialog");
+    let now = links.indexOf(link);
+    dialog.className = "dialog viewer";
+    dialog.setAttribute("aria-label", gallery.getAttribute("aria-label") || "Photos");
+    dialog.innerHTML = '<div class="viewer-strip" tabindex="-1"></div><div class="viewer-bar"><p aria-live="polite"></p><button class="btn" type="button">Previous</button><button class="btn" type="button">Next</button><button class="btn" type="button" autofocus>Close</button></div>';
+    const strip = dialog.firstChild, text = dialog.querySelector("p"), [prev, next, close] = $$("button", dialog);
+    const slides = links.map((a) => {
+      const slide = d.createElement("div"), img = d.createElement("img");
+      img.loading = "lazy";
+      img.alt = a.querySelector("img")?.alt || "";
+      img.src = a.href;
+      slide.append(img);
+      return slide;
+    });
+    const label = () => { text.textContent = [now + 1 + " of " + links.length, links[now].dataset.caption].filter(Boolean).join(": "); };
+    const go = (i) => {
+      now = (i + links.length) % links.length;
+      slides[now].scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" });
+      label();
+    };
+    strip.append(...slides);
+    prev.hidden = next.hidden = links.length < 2;
+    prev.onclick = () => go(now - 1);
+    next.onclick = () => go(now + 1);
+    close.onclick = () => dialog.close();
+    // Swiping is plain scrolling; this only keeps the text in step.
+    strip.onscroll = () => {
+      const i = Math.round(Math.abs(strip.scrollLeft) / strip.clientWidth);
+      if (i !== now && links[i]) { now = i; label(); }
+    };
+    dialog.onclick = (e) => { if (e.target.parentNode === strip) dialog.close(); };
+    dialog.onkeydown = ({ key }) => {
+      const i = { ArrowLeft: now - 1, ArrowRight: now + 1, Home: 0, End: links.length - 1 }[key];
+      if (i !== undefined) go(i);
+    };
+    dialog.onclose = () => { links[now].focus(); setTimeout(() => dialog.remove(), 250); };
+    d.body.append(dialog);
+    dialog.showModal();
+    go(now);
+  };
+
   d.addEventListener("click", (e) => {
-    const el = e.target;
+    const el = e.target, photo = el.closest(".gallery a[href]");
+    if (photo && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) {
+      e.preventDefault();
+      openViewer(photo);
+    }
     // Click outside a dialog, where closedby is not supported.
     if (el.matches("dialog[closedby=any]") && !("closedBy" in el)) {
       const r = el.getBoundingClientRect();

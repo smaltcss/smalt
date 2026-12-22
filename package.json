@@ -1,6 +1,6 @@
 {
   "name": "smalt",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "A thin, durable finish for plain HTML: a small, accessible UI kit that lets the browser do the work.",
   "keywords": [
     "css",
@@ -9,6 +9,10 @@
     "design-system",
     "css-framework",
     "accessible",
+    "dialog",
+    "modal",
+    "gallery",
+    "lightbox",
     "popover",
     "container-queries"
   ],
