@@ -2,7 +2,7 @@
 
 **Smalt** (Romanian *smalț*, glaze) is a thin, durable finish for plain HTML: a small UI kit that uses native browser features instead of JavaScript wherever it can. No dependencies, and no build step to use it.
 
-[See the demo](https://smaltcss.github.io/smalt/)
+[See the demo](https://smaltcss.com/)
 
 Built for my own projects and shared as is. Use it freely; support is not guaranteed.
 

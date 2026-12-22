@@ -37,7 +37,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "homepage": "https://smaltcss.github.io/smalt/",
+  "homepage": "https://smaltcss.com/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/smaltcss/smalt.git"
