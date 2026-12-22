@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smalt</title>
+<link rel="icon" href="data:,">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="stylesheet" href="dist/smalt.min.css">
+<script src="dist/smalt.min.js" defer></script>
+<style>
+  main > section { padding-block: var(--s7); }
+  main > section + section { border-top: 1px solid var(--line); }
+  .intro { padding-block: var(--s8) var(--s7); }
+  .swatches { gap: var(--s2); }
+  .swatches label { position: relative; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--dot); cursor: pointer; }
+  .swatches input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .swatches label:has(:checked) { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+  .swatches label:has(:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 7px; }
+  .art { display: block; min-height: 9rem; background: repeating-radial-gradient(ellipse at 20% 120%, var(--accent-soft) 0 14px, color-mix(in oklab, var(--accent) 30%, var(--accent-soft)) 15px 18px, var(--accent-soft) 19px 30px); }
+</style>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#main">Smalt</a>
+    <nav class="nav menu" id="site-nav" popover aria-label="Main">
+      <a href="#example">Example</a>
+      <a href="#actions">Actions</a>
+      <a href="#forms">Forms</a>
+      <a href="#content">Content</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+    <button class="btn sm" type="button" data-theme-toggle>Light / dark</button>
+    <button class="btn sm caret nav-toggle" type="button" popovertarget="site-nav">Menu</button>
+  </div>
+</header>
+
+<main id="main" class="container" tabindex="-1" style="outline: 0">
+  <div class="intro stack" style="--gap: var(--s5)">
+    <h1>A small UI kit that lets the browser do the work</h1>
+    <p class="lead">{{css.gzip}} KB of CSS and {{js.gzip}} KB of JavaScript, gzipped. Everything on this page is built with it. Pick an accent and the whole page follows, greys included.</p>
+    <fieldset>
+      <legend class="sr-only">Accent color</legend>
+      <div class="cluster swatches">
+        <label style="--dot: oklch(0.52 0.095 222)"><input type="radio" name="accent" checked value="oklch(0.52 0.095 222)" aria-label="Petrol"></label>
+        <label style="--dot: oklch(0.5 0.2 265)"><input type="radio" name="accent" value="oklch(0.5 0.2 265)" aria-label="Cobalt"></label>
+        <label style="--dot: oklch(0.5 0.1 155)"><input type="radio" name="accent" value="oklch(0.5 0.1 155)" aria-label="Forest"></label>
+        <label style="--dot: oklch(0.8 0.15 85)"><input type="radio" name="accent" value="oklch(0.8 0.15 85)" aria-label="Yellow"></label>
+        <label style="--dot: oklch(0.6 0.19 35)"><input type="radio" name="accent" value="oklch(0.6 0.19 35)" aria-label="Vermilion"></label>
+        <label style="--dot: oklch(0.5 0.16 345)"><input type="radio" name="accent" value="oklch(0.5 0.16 345)" aria-label="Plum"></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <section id="example" class="stack" style="--gap: var(--s5)">
+    <h2>A real page: book a workshop</h2>
+    <div class="split">
+      <form class="stack" id="booking" style="--gap: var(--s5)">
+        <div class="grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="input" id="name" name="name" autocomplete="off" required aria-describedby="name-error">
+            <p class="error" id="name-error">Enter the name for the booking.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="off" required aria-describedby="email-hint email-error">
+            <p class="hint" id="email-hint">We send the ticket here.</p>
+            <p class="error" id="email-error">Enter an address like ana@example.com.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="session">Session</label>
+            <select class="input" id="session"><option>Morning, 9:30</option><option>Afternoon, 14:00</option><option>Evening, 18:30</option></select>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input class="input" id="date" type="date" value="2027-02-06">
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Anything we should know?</label>
+          <textarea class="input" id="notes"></textarea>
+        </div>
+        <label class="check"><input type="checkbox" checked> Remind me the day before</label>
+        <div class="cluster">
+          <button class="btn primary">Book my place</button>
+          <button class="btn quiet" type="reset">Clear form</button>
+        </div>
+      </form>
+      <aside class="card">
+        <div class="card-body">
+          <span class="badge success">4 places left</span>
+          <h3>Bookbinding for beginners</h3>
+          <p class="muted">Fold, sew and cover your own notebook in three hours. Tools and paper are included.</p>
+          <table>
+            <tr><td>Workshop</td><td class="end">€45.00</td></tr>
+            <tr><td>Materials</td><td class="end">€12.00</td></tr>
+            <tr><td><strong>Total</strong></td><td class="end"><strong>€57.00</strong></td></tr>
+          </table>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="actions" class="stack" style="--gap: var(--s5)">
+    <h2>Actions</h2>
+    <div class="cluster">
+      <button class="btn primary" type="button">Primary</button>
+      <button class="btn" type="button">Default</button>
+      <button class="btn quiet" type="button">Quiet</button>
+      <button class="btn danger" type="button">Delete</button>
+      <button class="btn" type="button" disabled>Disabled</button>
+      <button class="btn primary" type="button" aria-busy="true">Saving</button>
+    </div>
+    <div class="cluster">
+      <button class="btn sm" type="button">Small</button>
+      <button class="btn" type="button">Regular</button>
+      <button class="btn lg" type="button">Large</button>
+    </div>
+    <div class="cluster">
+      <button class="btn caret" type="button" popovertarget="file-menu">File</button>
+      <div class="menu" id="file-menu" popover role="menu" aria-label="File">
+        <button role="menuitem" type="button">Rename</button>
+        <button role="menuitem" type="button">Duplicate</button>
+        <button role="menuitem" type="button">Move to folder</button>
+        <hr>
+        <button role="menuitem" type="button" class="danger" id="delete-item">Delete</button>
+      </div>
+      <button class="btn" type="button" commandfor="confirm" command="show-modal">Open dialog</button>
+      <span class="has-tip">
+        <button class="btn" type="button" aria-describedby="tip-1">Tooltip</button>
+        <span class="tip" role="tooltip" id="tip-1">Shown on hover and keyboard focus</span>
+      </span>
+      <button class="btn" type="button" id="toast-ok">Show toast</button>
+      <button class="btn" type="button" id="toast-bad">Show error toast</button>
+    </div>
+    <dialog class="dialog" id="confirm" closedby="any" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Delete this file?</h2>
+      <p class="muted" style="margin-top: var(--s3)">“Spring schedule” will be removed for everyone it is shared with.</p>
+      <div class="dialog-actions">
+        <button class="btn" type="button" commandfor="confirm" command="close" autofocus>Keep it</button>
+        <button class="btn danger" type="button" commandfor="confirm" command="close">Delete file</button>
+      </div>
+    </dialog>
+  </section>
+
+  <section id="forms" class="stack" style="--gap: var(--s5)">
+    <h2>Forms</h2>
+    <div class="grid" style="--gap: var(--s6)">
+      <fieldset>
+        <legend class="legend">Delivery</legend>
+        <label class="check"><input type="radio" name="delivery" checked> Standard, 3–5 days</label>
+        <label class="check"><input type="radio" name="delivery"> Express, next day</label>
+        <label class="check"><input type="radio" name="delivery" disabled> Collect in store</label>
+      </fieldset>
+      <fieldset>
+        <legend class="legend">Notifications</legend>
+        <label class="check"><input type="checkbox" role="switch" checked> Order updates</label>
+        <label class="check"><input type="checkbox" role="switch"> Monthly newsletter</label>
+        <label class="check"><input type="checkbox"> Also send by text message</label>
+      </fieldset>
+      <div class="stack">
+        <div class="field">
+          <label for="volume">Volume</label>
+          <input type="range" id="volume" value="60">
+        </div>
+        <div class="field">
+          <label for="code">Discount code</label>
+          <input class="input" id="code" value="SPRING-24" aria-invalid="true" aria-describedby="code-error">
+          <p class="error" id="code-error">This code has expired. Remove it to continue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="content" class="stack" style="--gap: var(--s5)">
+    <h2>Content</h2>
+    <p>The same card, twice. It changes layout based on its own width, so it works in a sidebar or a full row without extra classes.</p>
+    <div class="split" style="--aside: 18rem">
+      <article class="card"><div class="card-row">
+        <span class="card-media art"></span>
+        <div class="card-body"><h3>Paper marbling</h3><p class="muted">Float ink on water and lift the pattern onto a sheet.</p><a class="btn" href="#example">See dates</a></div>
+      </div></article>
+      <article class="card"><div class="card-row">
+        <span class="card-media art"></span>
+        <div class="card-body"><h3>Paper marbling</h3><p class="muted">Float ink on water and lift the pattern onto a sheet.</p><a class="btn" href="#example">See dates</a></div>
+      </div></article>
+    </div>
+
+    <div>
+      <div role="tablist" aria-label="Order details">
+        <button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="true">Orders</button>
+        <button role="tab" type="button" id="t2" aria-controls="p2">Returns</button>
+        <button role="tab" type="button" id="t3" aria-controls="p3">Address</button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+        <div class="scroll-x"><table>
+          <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="end">Total</th></tr></thead>
+          <tbody>
+            <tr><td>1042</td><td>12 Jan</td><td><span class="badge success">Delivered</span></td><td class="end">€57.00</td></tr>
+            <tr><td>1041</td><td>9 Jan</td><td><span class="badge info">On its way</span></td><td class="end">€128.50</td></tr>
+            <tr><td>1038</td><td>4 Jan</td><td><span class="badge warning">Delayed</span></td><td class="end">€31.20</td></tr>
+            <tr><td>1035</td><td>2 Jan</td><td><span class="badge danger">Payment failed</span></td><td class="end">€64.00</td></tr>
+            <tr><td>1031</td><td>28 Dec</td><td><span class="badge">Cancelled</span></td><td class="end">€18.90</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0"><p>No returns yet. You can return an order within 30 days of delivery.</p></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0"><p>12 Harbour Street, second floor. <a href="#forms">Change delivery options</a></p></div>
+    </div>
+
+    <div class="accordion">
+      <details name="faq" open><summary>Can I change my booking?</summary><div><p>Yes, up to 48 hours before the session starts. Use the link in your ticket email.</p></div></details>
+      <details name="faq"><summary>Do I need to bring anything?</summary><div><p>No. An apron, tools and all materials are waiting at your table.</p></div></details>
+      <details name="faq"><summary>Is the studio accessible?</summary><div><p>There is step-free access from the courtyard, and tables adjust in height.</p></div></details>
+    </div>
+  </section>
+
+  <section id="feedback" class="stack">
+    <h2>Feedback</h2>
+    <div class="grid" style="--min: 24rem">
+      <div class="alert info"><strong>New dates added</strong>February sessions are open for booking.</div>
+      <div class="alert success"><strong>Booking confirmed</strong>Your ticket is on its way to your inbox.</div>
+      <div class="alert warning"><strong>Card expires soon</strong>Update it before 31 January to keep your place.</div>
+      <div class="alert danger"><strong>Payment failed</strong>Your bank declined the card. Try another one.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container cluster">
+    <span>Smalt, MIT licensed</span>
+    <span class="push">CSS {{css.raw}} KB raw, {{css.brotli}} KB Brotli. JS {{js.raw}} KB raw, {{js.brotli}} KB Brotli.</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelector(".swatches").addEventListener("change", (e) =>
+    document.documentElement.style.setProperty("--accent", e.target.value));
+  document.getElementById("booking").addEventListener("submit", (e) => {
+    e.preventDefault();
+    e.target.reset();
+    Smalt.toast("Place booked. This is a demo, so nothing was sent.", { type: "success" });
+  });
+  document.getElementById("toast-ok").onclick = () => Smalt.toast("Changes saved", { type: "success" });
+  document.getElementById("toast-bad").onclick = () => Smalt.toast("Could not save. Check your connection.", { type: "danger" });
+  document.getElementById("delete-item").onclick = () => document.getElementById("confirm").showModal();
+</script>
+</body>
+</html>

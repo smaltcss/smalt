@@ -1,0 +1,8 @@
+@layer components {
+  [role="tablist"] { display: flex; gap: var(--s1); overflow-x: auto; border-bottom: 1px solid var(--line); }
+  [role="tab"] { flex: none; padding: var(--s3) var(--s4); border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-weight: 550; cursor: pointer; transition: color var(--fast), border-color var(--fast); }
+  [role="tab"]:hover { color: var(--text); border-color: var(--line-strong); }
+  [role="tab"][aria-selected="true"] { color: var(--accent-text); border-color: currentColor; }
+  [role="tab"]:focus-visible { outline-offset: -3px; border-radius: var(--r-sm); }
+  [role="tabpanel"] { padding-block: var(--s4); }
+}

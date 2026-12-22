@@ -1,0 +1,57 @@
+/* Dialog, dropdown menu, site nav, tooltip, toast */
+@layer components {
+  .dialog, .menu, .toast { background: var(--surface); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow-2); }
+  .dialog, .menu { opacity: 0; transition: opacity var(--normal), translate var(--normal) var(--ease), display var(--normal) allow-discrete, overlay var(--normal) allow-discrete; }
+  .dialog[open], .menu:popover-open { opacity: 1; translate: 0 0; }
+
+  .dialog { width: min(100% - 2rem, 30rem); max-height: calc(100dvh - 2rem); margin: auto; padding: var(--s5); border-radius: var(--r-lg); overflow: auto; overscroll-behavior: contain; }
+  .dialog:not([open]) { translate: 0 0.75rem; }
+  .dialog::backdrop { background: rgb(10 16 22 / 0.5); opacity: 0; transition: opacity var(--normal), display var(--normal) allow-discrete, overlay var(--normal) allow-discrete; }
+  .dialog[open]::backdrop { opacity: 1; }
+  .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); margin-top: var(--s5); }
+  html:has(.dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+
+  .menu { min-width: 12rem; max-width: calc(100vw - 2rem); margin: var(--s2) 0; padding: var(--s1); border-radius: var(--r); }
+  .menu:not(:popover-open) { translate: 0 -0.25rem; }
+  .menu[popover] { inset: auto; position-area: block-end span-inline-end; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
+  .menu [role="menuitem"], .nav a { display: flex; align-items: center; width: 100%; min-height: 2.5rem; padding: var(--s1) var(--s3); border: 0; border-radius: var(--r-sm); background: none; color: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+  .menu [role="menuitem"]:is(:hover, :focus-visible), .nav a:hover { background: var(--sunken); }
+  .menu [role="menuitem"]:focus-visible { outline-offset: -2px; }
+  .menu [role="menuitem"].danger { color: var(--danger-text); }
+  .menu hr { margin: var(--s1) 0; }
+
+  .nav a { font-weight: 500; }
+  .nav a[aria-current] { color: var(--accent-text); background: var(--accent-soft); }
+  /* Always visible on wide screens; behind a labelled Menu button on narrow ones. */
+  @media (width >= 50rem) {
+    .nav.menu[popover] {
+      display: flex; gap: var(--s1); position: static; min-width: 0; max-width: none; margin: 0; padding: 0;
+      border: 0; background: none; box-shadow: none; opacity: 1; translate: none; transition: none; overflow: visible;
+    }
+    .nav a { width: auto; }
+    .nav-toggle { display: none; }
+  }
+
+  @starting-style {
+    .dialog[open], .dialog[open]::backdrop, .menu:popover-open { opacity: 0; }
+    .dialog[open] { translate: 0 0.75rem; }
+    .menu:popover-open { translate: 0 -0.25rem; }
+    .toast { opacity: 0; translate: 0 0.5rem; }
+  }
+
+  .has-tip { position: relative; display: inline-flex; anchor-name: --tip; anchor-scope: --tip; }
+  .tip { position: absolute; z-index: 15; bottom: calc(100% + 0.5rem); left: 0; width: max-content; max-width: min(16rem, 100vw - 2rem); padding: var(--s1) var(--s3); border-radius: var(--r-sm); background: var(--text); color: var(--bg); font-size: var(--text-sm); line-height: 1.4; display: none; opacity: 0; transition: opacity var(--fast), display var(--fast) allow-discrete; }
+  .tip::after { content: ""; position: absolute; inset: -0.5rem 0; z-index: -1; }
+  .has-tip:is(:hover, :focus-within):not([data-dismissed]) > .tip { display: block; opacity: 1; @starting-style { opacity: 0; } }
+  /* Anchored: centered on the control, but always kept on screen. */
+  @supports (position-area: block-start) {
+    .tip { position: fixed; inset: auto; margin: 0.5rem; position-anchor: --tip; position-area: block-start span-all; position-try-fallbacks: flip-block; }
+  }
+
+  .toasts { position: fixed; inset: auto 0 0 auto; margin: 0; padding: var(--s4); border: 0; background: none; color: inherit; width: min(100%, 24rem); overflow: visible; pointer-events: none; }
+  .toasts:popover-open { display: grid; gap: var(--s2); }
+  .toast { --c: var(--line-strong); display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-radius: var(--r); pointer-events: auto; transition: opacity var(--normal), translate var(--normal) var(--ease); }
+  .toast::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); }
+  .toast > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .toast.leaving { opacity: 0; }
+}

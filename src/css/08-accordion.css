@@ -1,0 +1,16 @@
+@layer components {
+  .accordion { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .accordion details + details { border-top: 1px solid var(--line); }
+  .accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s4) var(--s5); font-weight: 550; cursor: pointer; list-style: none; }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion summary:hover { background: var(--sunken); }
+  .accordion summary:focus-visible { outline-offset: -3px; border-radius: var(--r-lg); }
+  .accordion summary::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border: solid var(--muted); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate var(--normal); }
+  .accordion [open] > summary::after { rotate: 225deg; }
+  .accordion details > :not(summary) { padding: var(--s1) var(--s5) var(--s5); }
+  /* Animates where the browser can size to auto; opens instantly elsewhere. */
+  @supports (interpolate-size: allow-keywords) {
+    .accordion details::details-content { height: 0; overflow: clip; transition: height var(--normal) var(--ease), content-visibility var(--normal) allow-discrete; }
+    .accordion details[open]::details-content { height: auto; }
+  }
+}

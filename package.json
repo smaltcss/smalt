@@ -1,0 +1,46 @@
+{
+  "name": "smalt",
+  "version": "0.0.1",
+  "description": "A thin, durable finish for plain HTML: a small, accessible UI kit that lets the browser do the work.",
+  "keywords": [
+    "css",
+    "ui",
+    "components",
+    "design-system",
+    "css-framework",
+    "accessible",
+    "popover",
+    "container-queries"
+  ],
+  "license": "MIT",
+  "style": "dist/smalt.min.css",
+  "main": "dist/smalt.min.js",
+  "exports": {
+    ".": {
+      "style": "./dist/smalt.min.css",
+      "default": "./dist/smalt.min.js"
+    },
+    "./css": "./dist/smalt.min.css",
+    "./dist/*": "./dist/*",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/css",
+    "src/smalt.js"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://smaltcss.github.io/smalt/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smaltcss/smalt.git"
+  },
+  "bugs": "https://github.com/smaltcss/smalt/issues"
+}

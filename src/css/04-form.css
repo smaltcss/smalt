@@ -1,0 +1,41 @@
+@layer components {
+  .field { display: grid; gap: var(--s1); align-content: start; }
+  .field > label, .legend { font-weight: 550; }
+  .hint { color: var(--muted); font-size: var(--text-sm); }
+  .error { display: none; color: var(--danger-text); font-size: var(--text-sm); font-weight: 500; }
+  .field:has(:user-invalid, [aria-invalid="true"]) > .error { display: block; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+
+  .input {
+    width: 100%; min-height: var(--control); padding: var(--s2) var(--s3);
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r);
+    line-height: 1.4; transition: border-color var(--fast);
+  }
+  .input::placeholder { color: var(--muted); opacity: 1; }
+  .input:hover { border-color: var(--muted); }
+  .input:focus-visible { outline-offset: -1px; border-color: transparent; }
+  .input:user-invalid, .input[aria-invalid="true"] { border-color: var(--danger-text); }
+  .input:disabled { background: var(--sunken); color: var(--muted); cursor: not-allowed; }
+  textarea.input { field-sizing: content; min-height: 5.5rem; max-height: 20rem; resize: vertical; }
+  select.input {
+    appearance: none; padding-inline-end: 2.25rem;
+    background: linear-gradient(45deg, transparent 50%, var(--muted) 50%) right 1.1rem center / 0.35rem 0.35rem no-repeat,
+      linear-gradient(-45deg, transparent 50%, var(--muted) 50%) right 0.75rem center / 0.35rem 0.35rem no-repeat, var(--surface);
+  }
+
+  .check { display: flex; align-items: center; gap: var(--s2); min-height: 2rem; cursor: pointer; }
+  .check input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent-solid); cursor: inherit; }
+  .check input[role="switch"] {
+    appearance: none; width: 2.5rem; height: 1.5rem; padding: 3px; border-radius: 1rem;
+    background: var(--line-strong); transition: background-color var(--normal);
+  }
+  .check input[role="switch"]::before { content: ""; display: block; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: translate var(--normal) var(--ease); }
+  .check input[role="switch"]:checked { background: var(--accent-solid); }
+  .check input[role="switch"]:checked::before { translate: 1rem 0; }
+  .check:has(:disabled) { opacity: 0.5; cursor: not-allowed; }
+  input[type="range"] { width: 100%; accent-color: var(--accent-solid); }
+  @media (forced-colors: active) {
+    .check input[role="switch"] { appearance: auto; width: 1.15rem; height: 1.15rem; }
+    .check input[role="switch"]::before { content: none; }
+  }
+}
