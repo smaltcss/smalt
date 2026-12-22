@@ -10,6 +10,15 @@ Built for my own projects and shared as is. Use it freely; support is not guaran
 
 ## Use it
 
+To try it, paste this into the `<head>` of any page:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/smalt@0.0.1/dist/smalt.min.css">
+<script src="https://cdn.jsdelivr.net/npm/smalt@0.0.1/dist/smalt.min.js" defer></script>
+```
+
+For a real project, run `npm install smalt`, or copy the two files from `dist/` and serve them yourself:
+
 ```html
 <link rel="stylesheet" href="smalt.min.css">
 <script src="smalt.min.js" defer></script>
