@@ -1,3 +1,5 @@
+<img src="logo.svg" width="72" height="72" alt="">
+
 # Smalt
 
 **Smalt** (Romanian *smalț*, glaze) is a thin, durable finish for plain HTML: a small UI kit that uses native browser features instead of JavaScript wherever it can. No dependencies, and no build step to use it.

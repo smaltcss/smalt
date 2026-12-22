@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smalt</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="stylesheet" href="dist/smalt.min.css">
 <script src="dist/smalt.min.js" defer></script>
 <style>
+  .brand { display: inline-flex; align-items: center; gap: var(--s2); }
   main > section { padding-block: var(--s7); }
   main > section + section { border-top: 1px solid var(--line); }
   .intro { padding-block: var(--s8) var(--s7); }
@@ -25,7 +26,10 @@
 
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="#main">Smalt</a>
+    <a class="brand" href="#main">
+      <img src="logo.svg" width="28" height="28" alt="">
+      Smalt
+    </a>
     <nav class="nav menu" id="site-nav" popover aria-label="Main">
       <a href="#example">Example</a>
       <a href="#actions">Actions</a>
