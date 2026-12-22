@@ -206,6 +206,27 @@ addEventListener("DOMContentLoaded", loadAlbum);
 - It needs a web server, even a local one such as `python3 -m http.server`. Opening the HTML file directly will not work.
 - A page can read a JSON file but not save to it. For that, `fetch()` from a server or a hosted database instead.
 
+### Build the JSON from a folder
+
+[`album.mjs`](album.mjs) writes that file for you. It needs Node and nothing else. Copy it next to your page, then run it from there:
+
+```bash
+node album.mjs photos
+```
+
+This creates `photos/album.json`, with the size of every JPEG, PNG, WebP, GIF and SVG in the folder. Add a second name to write somewhere else: `node album.mjs photos summer.json`.
+
+- `lake-small.jpg` is used as the small version of `lake.jpg` or `lake-large.jpg`. Without one, the page loads the full photo.
+- Captions come from the file name: `by-the-lake.jpg` becomes "By the lake". Names like `IMG_1234` get none.
+- `alt` starts empty, because only you know what is in the photo. The script lists the ones still missing.
+- Run it again after adding or removing photos. Your descriptions, captions and order stay; a renamed photo counts as a new one.
+
+On a Mac, this makes a small version of every `.jpg` in `photos`:
+
+```bash
+for f in photos/*.jpg; do case "$f" in *-small.jpg) ;; *) sips -Z 800 "$f" --out "${f%.jpg}-small.jpg" ;; esac; done
+```
+
 ## Design rules
 
 - Familiar structure: header, visible navigation, content, footer.
