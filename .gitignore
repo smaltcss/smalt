@@ -2,3 +2,6 @@
 .DS_Store
 node_modules/
 *.tgz
+
+# npm account recovery codes: never commit
+npm-recovery/
