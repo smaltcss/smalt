@@ -59,6 +59,17 @@
     </fieldset>
   </div>
 
+  <section id="use" class="stack">
+    <h2>Try it in your page</h2>
+    <p>Paste this into the <code>&lt;head&gt;</code> of any page.</p>
+    <pre tabindex="0" role="region" aria-label="Code to paste"><code id="snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/smalt@0.0.1/dist/smalt.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/smalt@0.0.1/dist/smalt.min.js" defer&gt;&lt;/script&gt;</code></pre>
+    <div class="cluster">
+      <button class="btn primary" type="button" id="copy">Copy code</button>
+      <a href="https://github.com/smaltcss/smalt#readme">Read the docs on GitHub</a>
+    </div>
+  </section>
+
   <section id="example" class="stack" style="--gap: var(--s5)">
     <h2>A real page: book a workshop</h2>
     <div class="split">
@@ -251,6 +262,16 @@
     e.target.reset();
     Smalt.toast("Place booked. This is a demo, so nothing was sent.", { type: "success" });
   });
+  document.getElementById("copy").onclick = async () => {
+    const code = document.getElementById("snippet");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      Smalt.toast("Code copied", { type: "success" });
+    } catch {
+      getSelection().selectAllChildren(code);
+      Smalt.toast("Could not copy. The code is selected, so you can copy it yourself.", { type: "danger" });
+    }
+  };
   document.getElementById("toast-ok").onclick = () => Smalt.toast("Changes saved", { type: "success" });
   document.getElementById("toast-bad").onclick = () => Smalt.toast("Could not save. Check your connection.", { type: "danger" });
   document.getElementById("delete-item").onclick = () => document.getElementById("confirm").showModal();
