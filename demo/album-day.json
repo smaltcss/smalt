@@ -1,0 +1,7 @@
+[
+  {"large": "demo/morning.svg", "small": "demo/morning.svg", "width": 1200, "height": 800, "alt": "Drawing of a pale sun rising over layered hills", "caption": "First light"},
+  {"large": "demo/pines.svg", "small": "demo/pines.svg", "width": 800, "height": 1200, "alt": "Drawing of green hills stacked under a tall, clear sky", "caption": "The way up"},
+  {"large": "demo/noon.svg", "small": "demo/noon.svg", "width": 1200, "height": 900, "alt": "Drawing of bright green hills under a blue sky", "caption": "Noon"},
+  {"large": "demo/lake.svg", "small": "demo/lake.svg", "width": 1600, "height": 900, "alt": "Drawing of blue ridges fading into the distance", "caption": "By the lake"},
+  {"large": "demo/dunes.svg", "small": "demo/dunes.svg", "width": 900, "height": 900, "alt": "Drawing of orange dunes in the afternoon", "caption": "Warm afternoon"}
+]

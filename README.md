@@ -139,6 +139,73 @@ A modal is a normal `<dialog>`. A button opens it by `id`, with no script of you
 - Set `--row` on the gallery to change the photo height, for example `style="--row: 16rem"`.
 - If you load the CSS in parts, the viewer needs `overlay.css` and `button.css` as well as `gallery.css`.
 
+## Load data
+
+Smalt has no AJAX feature of its own, because the browser has `fetch()`. Whatever you add to the page is styled, and works, right away; only new tabs need `Smalt.init(element)`.
+
+This switches a gallery between two albums, each a JSON file. [See it working](https://smaltcss.com/#data).
+
+`demo/album-day.json`, with one entry per photo:
+
+```json
+[
+  {
+    "large": "demo/lake.svg",
+    "small": "demo/lake.svg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Drawing of blue ridges",
+    "caption": "By the lake"
+  }
+]
+```
+
+```html
+<label class="check">
+  <input type="checkbox" role="switch" id="evening"> Show the evening album
+</label>
+<p class="muted" id="album-status" role="status"></p>
+<div class="gallery" id="album-photos" role="group" aria-label="Album"></div>
+```
+
+```js
+const evening = document.getElementById("evening");
+const photos = document.getElementById("album-photos");
+
+const loadAlbum = async () => {
+  const wanted = evening.checked;
+  const file = wanted ? "demo/album-evening.json" : "demo/album-day.json";
+  try {
+    const response = await fetch(file, { cache: "no-cache" });
+    if (!response.ok) throw new Error(response.status);
+    const list = await response.json();
+    if (evening.checked !== wanted) return; // switched again meanwhile
+    const links = list.map((photo) => {
+      const link = document.createElement("a");
+      const img = new Image(photo.width, photo.height);
+      link.href = photo.large;
+      link.dataset.caption = photo.caption;
+      img.alt = photo.alt;
+      img.src = photo.small;
+      link.append(img);
+      return link;
+    });
+    photos.replaceChildren(...links);
+    document.getElementById("album-status").textContent = links.length + " photos from " + file;
+  } catch {
+    Smalt.toast("Could not load the album.", { type: "danger" });
+  }
+};
+
+evening.addEventListener("change", loadAlbum);
+addEventListener("DOMContentLoaded", loadAlbum);
+```
+
+- To add, remove or reorder photos, edit the JSON file.
+- Put the script in the page itself or in a file loaded with `defer`, after `smalt.min.js`.
+- It needs a web server, even a local one such as `python3 -m http.server`. Opening the HTML file directly will not work.
+- A page can read a JSON file but not save to it. For that, `fetch()` from a server or a hosted database instead.
+
 ## Design rules
 
 - Familiar structure: header, visible navigation, content, footer.

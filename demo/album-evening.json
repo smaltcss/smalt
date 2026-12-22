@@ -1,0 +1,5 @@
+[
+  {"large": "demo/dusk.svg", "small": "demo/dusk.svg", "width": 1200, "height": 800, "alt": "Drawing of purple hills at sunset", "caption": "Dusk"},
+  {"large": "demo/night.svg", "small": "demo/night.svg", "width": 900, "height": 1200, "alt": "Drawing of dark blue hills under a moon", "caption": "Moon over the ridge"},
+  {"large": "demo/ridge.svg", "small": "demo/ridge.svg", "width": 2000, "height": 900, "alt": "Drawing of a wide grey ridge in fog", "caption": "Fog on the ridge"}
+]

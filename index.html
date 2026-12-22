@@ -311,6 +311,64 @@
 &lt;/div&gt;</code></pre>
   </section>
 
+  <section id="data" class="stack" style="--gap: var(--s5)">
+    <h2>Load data without reloading</h2>
+    <p>Two JSON files stand in for a database. The switch chooses which one to fetch, and the gallery is rebuilt from it. To add, remove or reorder photos, edit the file.</p>
+    <label class="check">
+      <input type="checkbox" role="switch" id="evening"> Show the evening album
+    </label>
+    <p class="muted" id="album-status" role="status"></p>
+    <div class="gallery" id="album-photos" role="group" aria-label="Album"></div>
+    <div class="accordion">
+      <details name="data-code" open><summary>The data: one JSON file per album</summary><div><pre tabindex="0" role="region" aria-label="Example JSON file"><code>[
+  {
+    "large": "demo/lake.svg",
+    "small": "demo/lake.svg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Drawing of blue ridges",
+    "caption": "By the lake"
+  }
+]</code></pre></div></details>
+      <details name="data-code"><summary>The HTML</summary><div><pre tabindex="0" role="region" aria-label="HTML for the album"><code>&lt;label class="check"&gt;
+  &lt;input type="checkbox" role="switch" id="evening"&gt; Show the evening album
+&lt;/label&gt;
+&lt;p class="muted" id="album-status" role="status"&gt;&lt;/p&gt;
+&lt;div class="gallery" id="album-photos" role="group" aria-label="Album"&gt;&lt;/div&gt;</code></pre></div></details>
+      <details name="data-code"><summary>The JavaScript</summary><div><pre tabindex="0" role="region" aria-label="JavaScript for the album"><code>const evening = document.getElementById("evening");
+const photos = document.getElementById("album-photos");
+
+const loadAlbum = async () =&gt; {
+  const wanted = evening.checked;
+  const file = wanted ? "demo/album-evening.json" : "demo/album-day.json";
+  try {
+    const response = await fetch(file, { cache: "no-cache" });
+    if (!response.ok) throw new Error(response.status);
+    const list = await response.json();
+    if (evening.checked !== wanted) return; // switched again meanwhile
+    const links = list.map((photo) =&gt; {
+      const link = document.createElement("a");
+      const img = new Image(photo.width, photo.height);
+      link.href = photo.large;
+      link.dataset.caption = photo.caption;
+      img.alt = photo.alt;
+      img.src = photo.small;
+      link.append(img);
+      return link;
+    });
+    photos.replaceChildren(...links);
+    document.getElementById("album-status").textContent = links.length + " photos from " + file;
+  } catch {
+    Smalt.toast("Could not load the album.", { type: "danger" });
+  }
+};
+
+evening.addEventListener("change", loadAlbum);
+addEventListener("DOMContentLoaded", loadAlbum);</code></pre></div></details>
+    </div>
+    <p class="muted">Your page needs a web server for this, even a local one. It can read a JSON file but not save to it; for that you need a server or a hosted database.</p>
+  </section>
+
   <section id="content" class="stack" style="--gap: var(--s5)">
     <h2>Content</h2>
     <p>The same card, twice. It changes layout based on its own width, so it works in a sidebar or a full row without extra classes.</p>
@@ -390,6 +448,38 @@
       Smalt.toast("Could not copy. The code is selected, so you can copy it yourself.", { type: "danger" });
     }
   };
+
+  const evening = document.getElementById("evening");
+  const photos = document.getElementById("album-photos");
+
+  const loadAlbum = async () => {
+    const wanted = evening.checked;
+    const file = wanted ? "demo/album-evening.json" : "demo/album-day.json";
+    try {
+      const response = await fetch(file, { cache: "no-cache" });
+      if (!response.ok) throw new Error(response.status);
+      const list = await response.json();
+      if (evening.checked !== wanted) return; // switched again meanwhile
+      const links = list.map((photo) => {
+        const link = document.createElement("a");
+        const img = new Image(photo.width, photo.height);
+        link.href = photo.large;
+        link.dataset.caption = photo.caption;
+        img.alt = photo.alt;
+        img.src = photo.small;
+        link.append(img);
+        return link;
+      });
+      photos.replaceChildren(...links);
+      document.getElementById("album-status").textContent = links.length + " photos from " + file;
+    } catch {
+      Smalt.toast("Could not load the album.", { type: "danger" });
+    }
+  };
+
+  evening.addEventListener("change", loadAlbum);
+  addEventListener("DOMContentLoaded", loadAlbum);
+
   document.getElementById("toast-ok").onclick = () => Smalt.toast("Changes saved", { type: "success" });
   document.getElementById("toast-bad").onclick = () => Smalt.toast("Could not save. Check your connection.", { type: "danger" });
   document.getElementById("delete-file").onclick = () => {
